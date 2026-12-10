@@ -1,31 +1,10 @@
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Play } from "lucide-react";
 import { BRAND } from "@/config/site";
-import { PosterFallback } from "@/components/three/PosterFallback";
-
-const ProductStage3D = dynamic(
-  () => import("@/components/three/ProductStage3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="relative h-[88%] w-[78%] max-w-[380px]">
-          <PosterFallback
-            src="/images/bottle-poster.webp"
-            alt="MALIKKI MANGO JUICE 250 ml bottle"
-            priority
-            className="h-full w-full"
-          />
-        </div>
-      </div>
-    ),
-  }
-);
 
 interface HeroSectionProps {
   onOpenEnquiry: (trigger: HTMLElement | null) => void;
@@ -131,12 +110,12 @@ export function HeroSection({ onOpenEnquiry, onReplayIntro }: HeroSectionProps) 
           </div>
         </motion.div>
 
-        {/* Right Interactive 360° Exact Bottle Stage + Realistic Mango Elements */}
+        {/* Right Product Image Only (no 360 rotation, no extra visuals) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, ease: "easeOut" }}
-          className="relative order-1 flex h-[470px] w-full min-w-0 flex-col items-center justify-center sm:h-[580px] lg:order-2 lg:col-span-6 lg:h-[650px]"
+          className="relative order-1 flex h-[420px] w-full min-w-0 items-center justify-center sm:h-[540px] lg:order-2 lg:col-span-6 lg:h-[620px]"
         >
           {/* Warm studio halo behind bottle */}
           <div
@@ -148,41 +127,21 @@ export function HeroSection({ onOpenEnquiry, onReplayIntro }: HeroSectionProps) 
             }}
           />
 
-          {/* Realistic Mango Elements framing the bottle */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-16 left-0 z-0 h-28 w-28 opacity-85 sm:left-4 sm:h-36 sm:w-36"
-          >
+          <div className="relative z-10 h-[92%] w-[72%] max-w-[340px]">
             <Image
-              src="/textures/mango-whole.webp"
-              alt=""
+              src="/images/bottle-studio.webp"
+              alt="MALIKKI MANGO JUICE 250 ml bottle"
               fill
-              sizes="144px"
-              className="object-contain drop-shadow-[0_22px_32px_rgba(0,0,0,0.85)]"
+              priority
+              sizes="(max-width: 768px) 75vw, 340px"
+              className="object-contain drop-shadow-[0_28px_48px_rgba(255,201,40,0.22)]"
             />
           </div>
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-14 right-0 z-0 h-24 w-28 opacity-90 sm:right-4 sm:h-32 sm:w-40"
-          >
-            <Image
-              src="/textures/mango-slices.webp"
-              alt=""
-              fill
-              sizes="160px"
-              className="object-contain drop-shadow-[0_22px_32px_rgba(0,0,0,0.9)]"
-            />
-          </div>
-
-          <div className="relative z-10 h-full w-full">
-            <ProductStage3D
-              sectionId="hero"
-              enableScrollRotation={false}
-              showAngleControls
-              cameraZ={8.6}
-            />
-          </div>
+            className="pointer-events-none absolute bottom-4 h-7 w-44 rounded-full bg-mango/20 blur-xl"
+          />
         </motion.div>
       </div>
 
